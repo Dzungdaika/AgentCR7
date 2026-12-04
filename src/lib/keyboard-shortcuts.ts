@@ -1,0 +1,244 @@
+import type { SendKey } from "./send-key";
+import { t } from "@/lib/i18n";
+import { en, type LocaleKey } from "@/locales";
+
+export interface ShortcutItem {
+  id: string;
+  description: string;
+  macKeys: string[];
+  winKeys: string[];
+}
+
+export interface ShortcutGroup {
+  category: string;
+  items: ShortcutItem[];
+}
+
+export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
+  {
+    get category() { return t("i18nExt.g3.shortcuts.catNavigation"); },
+    items: [
+      {
+        id: "command-palette",
+        get description() { return t("i18nExt.g3.shortcuts.commandPalette"); },
+        macKeys: ["⌘", "K"],
+        winKeys: ["Ctrl", "K"],
+      },
+      {
+        id: "new-bot",
+        get description() { return t("i18nExt.g3.shortcuts.newBot"); },
+        macKeys: ["⌘", "N"],
+        winKeys: ["Ctrl", "N"],
+      },
+      {
+        id: "new-thread",
+        description: "Start a new thread with the selected bot",
+        macKeys: ["⌘", "⇧", "N"],
+        winKeys: ["Ctrl", "Shift", "N"],
+      },
+      {
+        id: "jump-bot",
+        get description() { return t("i18nExt.g3.shortcuts.jumpBot"); },
+        macKeys: ["⌘", "1–9"],
+        winKeys: ["Ctrl", "1–9"],
+      },
+      {
+        id: "toggle-sidebar",
+        get description() { return t("i18nExt.g3.shortcuts.toggleSidebar"); },
+        macKeys: ["⌘", "\\"],
+        winKeys: ["Ctrl", "\\"],
+      },
+      {
+        id: "switch-bot",
+        get description() { return t("i18nExt.g3.shortcuts.switchBot"); },
+        macKeys: ["⌘", "⇧", "[ / ]"],
+        winKeys: ["Ctrl", "Shift", "[ / ]"],
+      },
+      {
+        id: "find-conversation",
+        get description() { return t("i18nExt.g3.shortcuts.findConversation"); },
+        macKeys: ["⌘", "F"],
+        winKeys: ["Ctrl", "F"],
+      },
+    ],
+  },
+  {
+    get category() { return t("i18nExt.g3.shortcuts.catChat"); },
+    items: [
+      {
+        id: "send-message",
+        get description() { return t("i18nExt.g3.shortcuts.sendMessage"); },
+        macKeys: ["Return"],
+        winKeys: ["Enter"],
+      },
+      {
+        id: "new-line",
+        get description() { return t("i18nExt.g3.shortcuts.newLine"); },
+        macKeys: ["⇧", "Return"],
+        winKeys: ["Shift", "Enter"],
+      },
+      {
+        id: "send-follow-up",
+        description: "While a bot works: queue instead of steering, or the other way round",
+        macKeys: ["⌘", "Return"],
+        winKeys: ["Ctrl", "Enter"],
+      },
+      {
+        id: "edit-last-message",
+        get description() { return t("i18nExt.g3.shortcuts.editLastMessage"); },
+        macKeys: ["↑"],
+        winKeys: ["↑"],
+      },
+      {
+        id: "close-panel",
+        get description() { return t("i18nExt.g3.shortcuts.closePanel"); },
+        macKeys: ["Esc"],
+        winKeys: ["Esc"],
+      },
+      {
+        id: "shortcuts-cheat-sheet",
+        get description() { return t("i18nExt.g3.shortcuts.cheatSheet"); },
+        macKeys: ["⌘", "/"],
+        winKeys: ["Ctrl", "/"],
+      },
+    ],
+  },
+  {
+    get category() { return t("i18nExt.g3.shortcuts.catCalls"); },
+    items: [
+      {
+        id: "live-call-mute",
+        get description() { return t("i18nExt.g3.shortcuts.liveCallMute"); },
+        macKeys: ["⌘", "⇧", "M"],
+        winKeys: ["Ctrl", "Shift", "M"],
+      },
+      {
+        id: "live-call-hang-up",
+        get description() { return t("i18nExt.g3.shortcuts.liveCallHangUp"); },
+        macKeys: ["⌘", "⇧", "H"],
+        winKeys: ["Ctrl", "Shift", "H"],
+      },
+    ],
+  },
+  {
+    get category() { return t("i18nExt.g3.shortcuts.catManagement"); },
+    items: [
+      {
+        id: "save-bulletin",
+        get description() { return t("i18nExt.g3.shortcuts.saveBulletin"); },
+        macKeys: ["⌘", "Return"],
+        winKeys: ["Ctrl", "Enter"],
+      },
+      {
+        id: "reorder-section",
+        get description() { return t("i18nExt.g3.shortcuts.reorderSection"); },
+        macKeys: ["⌥", "↑ / ↓"],
+        winKeys: ["Alt", "↑ / ↓"],
+      },
+    ],
+  },
+];
+
+const CATEGORY_KEY: Record<string, LocaleKey> = {
+  Navigation: "shortcuts.category.navigation",
+  "Chat & Composer": "shortcuts.category.chat",
+  Calls: "shortcuts.category.calls",
+  "Management & Groups": "shortcuts.category.groups",
+};
+
+export const shortcutDescription = (item: ShortcutItem): string => {
+  const key = `shortcuts.${item.id}`;
+  return Object.hasOwn(en, key) ? t(key as LocaleKey) : item.description;
+};
+export const shortcutCategory = (group: ShortcutGroup): string => {
+  const key = CATEGORY_KEY[group.category];
+  return key ? t(key) : group.category;
+};
+
+type Keys = Pick<ShortcutItem, "macKeys" | "winKeys">;
+const ENTER: Keys = { macKeys: ["Return"], winKeys: ["Enter"] };
+const SHIFT_ENTER: Keys = { macKeys: ["⇧", "Return"], winKeys: ["Shift", "Enter"] };
+const MOD_ENTER: Keys = { macKeys: ["⌘", "Return"], winKeys: ["Ctrl", "Enter"] };
+const SEND_ROWS: Record<Exclude<SendKey, "enter">, [Keys, Keys, Keys]> = {
+  "shift-enter": [SHIFT_ENTER, ENTER, MOD_ENTER],
+  "mod-enter": [MOD_ENTER, ENTER, { macKeys: ["⌘", "⇧", "Return"], winKeys: ["Ctrl", "Shift", "Enter"] }],
+};
+
+export function shortcutGroupsFor(sendKey: SendKey): readonly ShortcutGroup[] {
+  if (sendKey === "enter") return SHORTCUT_GROUPS;
+  const [send, newLine, followUp] = SEND_ROWS[sendKey];
+  return SHORTCUT_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.map((item) =>
+      item.id === "send-message" ? { ...item, ...send }
+        : item.id === "new-line" ? { ...item, ...newLine }
+          : item.id === "send-follow-up" ? { ...item, ...followUp }
+            : item),
+  }));
+}
+
+export function isSidebarToggle(event: Pick<KeyboardEvent, "key" | "metaKey" | "ctrlKey" | "shiftKey" | "altKey" | "defaultPrevented">): boolean {
+  return !event.defaultPrevented && event.key === "\\" && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey;
+}
+
+/**
+ * The step of ⌘⇧] / ⌘⇧[ (Ctrl+Shift outside macOS) through the bots: 1, -1, or null for any other key. Outside
+ * macOS, Shift turns the key into "}" / "{", so those count too. The physical key (`code`) is not used: on many
+ * layouts BracketRight types another character.
+ */
+export function botCycleStep(event: Pick<KeyboardEvent, "key">): 1 | -1 | null {
+  if (event.key === "]" || event.key === "}") return 1;
+  if (event.key === "[" || event.key === "{") return -1;
+  return null;
+}
+
+export function shouldOpenKeyboardShortcuts(event: KeyboardEvent): boolean {
+  if (event.defaultPrevented || event.isComposing || event.altKey) return false;
+  const helpKey = event.key === "?" && !event.metaKey && !event.ctrlKey;
+  const helpChord = event.key === "/" && (event.metaKey || event.ctrlKey) && !event.shiftKey;
+  if (!helpKey && !helpChord) return false;
+  const target = event.target;
+  return !(target instanceof HTMLElement && (
+    target.isContentEditable || target.closest("input, textarea, select, dialog, [role=dialog]")
+  ));
+}
+
+export function isMacPlatform(): boolean {
+  if (typeof window !== "undefined" && window.ogb?.platform) {
+    return window.ogb.platform === "darwin";
+  }
+  if (typeof navigator !== "undefined" && navigator.userAgent) {
+    return navigator.userAgent.includes("Mac");
+  }
+  return true;
+}
+
+export function shortcutKeysForPlatform(
+  item: ShortcutItem,
+  isMac: boolean = isMacPlatform(),
+): string[] {
+  return isMac ? item.macKeys : item.winKeys;
+}
+
+export function filterShortcutGroups(
+  groups: readonly ShortcutGroup[],
+  query: string,
+  isMac: boolean = isMacPlatform(),
+): ShortcutGroup[] {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return [...groups];
+
+  return groups
+    .map((group) => {
+      const filteredItems = group.items.filter((item) => {
+        const keys = shortcutKeysForPlatform(item, isMac).join(" ").toLowerCase();
+        return (
+          shortcutDescription(item).toLowerCase().includes(normalized) ||
+          shortcutCategory(group).toLowerCase().includes(normalized) ||
+          keys.includes(normalized)
+        );
+      });
+      return { ...group, items: filteredItems };
+    })
+    .filter((group) => group.items.length > 0);
+}
