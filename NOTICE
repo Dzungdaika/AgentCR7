@@ -124,3 +124,9 @@ Teams' display-name rule. Copyright 2025-2026 Vexa.ai Inc. and the Vexa
 contributors, used under the Apache License, Version 2.0
 (third_party/vexa/LICENSE). The adapted parts were rewritten in our own code;
 no Vexa file is included unmodified.
+
+AgentCR7
+AgentCR7 is a modified version of OpenMausBot, distributed by Dzungdaika
+(https://github.com/Dzungdaika/AgentCR7). Files were changed from 2026 onward:
+branding, removal of the original author's cloud account, sales, analytics and
+error-report services, and self-update from the AgentCR7 releases.

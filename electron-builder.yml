@@ -6,8 +6,13 @@ protocols:
   - name: AgentCR7 package install
     schemes: [openmausbot]
 
-# AgentCR7: tự cập nhật TẮT (không tải bản Bigman/OpenMausBot về đè lên).
-publish: null
+# AgentCR7: tự cập nhật CHỈ từ kho của Dũng đại ka (không bao giờ từ Bigman/OpenMausBot).
+# Máy của đại ka chạy bản giải nén: rebuild-agentcr7.ps1 gỡ app-update.yml khỏi bản đó (đại ka cập nhật bằng dựng lại).
+publish:
+  provider: github
+  owner: Dzungdaika
+  repo: AgentCR7
+  releaseType: release
 
 directories:
   buildResources: build

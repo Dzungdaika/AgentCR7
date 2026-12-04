@@ -2,9 +2,8 @@
 import { existsSync } from "node:fs";
 import { join, sep } from "node:path";
 
-// AgentCR7 (cắt Bigman): kho phát hành của Bigman không còn được hỏi. Khi có kho phát hành của AgentCR7 trên GitHub,
-// điền "chủ/kho" vào đây (ví dụ "ten-cua-dai-ka/AgentCR7") là phần kiểm bản mới của máy chủ tự dùng nó. Để null thì không gọi mạng.
-export const UPDATE_REPO: string | null = null;
+// AgentCR7 (cắt Bigman): chỉ hỏi kho phát hành của Dũng đại ka. Bản desktop không dùng hàm này (desktop cập nhật qua electron/updater.mjs).
+export const UPDATE_REPO: string | null = "Dzungdaika/AgentCR7";
 export const latestReleaseUrl = (repo: string) => `https://api.github.com/repos/${repo}/releases/latest`;
 /** Written by .github/workflows/promote-stable.yml: the released version our own Clouds have run for 48 hours. */
 export const stableChannelUrl = (repo: string) => `https://raw.githubusercontent.com/${repo}/channels/stable.json`;

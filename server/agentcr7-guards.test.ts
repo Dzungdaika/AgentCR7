@@ -23,4 +23,12 @@ describe("AgentCR7: sạch để phát hành", () => {
     expect(read("electron/agentcr7-cloud-account.mjs")).not.toMatch(/sb_publishable_|supabase\.co"/);
     expect(read("electron/agentcr7-cloud-account.mjs")).not.toContain("bigmanbot.com");
   });
+
+  it("tự cập nhật và đường dẫn chỉ trỏ về kho của đại ka (Dzungdaika/AgentCR7), không về Bigman hay tác giả gốc", () => {
+    const builder = read("electron-builder.yml").replace(/\r\n/g, "\n");
+    expect(builder).toMatch(/^publish:\n  provider: github\n  owner: Dzungdaika\n  repo: AgentCR7\n/m);
+    expect(builder).not.toMatch(/phannho1232|BigmanBot|owner: milind/);
+    expect(read("src/lib/app-links.ts")).toContain('APP_REPOSITORY = "https://github.com/Dzungdaika/AgentCR7"');
+    expect(read("server/update-check.ts")).toContain('UPDATE_REPO: string | null = "Dzungdaika/AgentCR7"');
+  });
 });

@@ -1,7 +1,6 @@
 export const APP_NAME = "AgentCR7";
-// AgentCR7: kho mã nguồn gốc (mã nguồn mở Apache-2.0) chứa tài liệu và giấy phép. KHI ĐƯA LÊN GITHUB CỦA MÌNH: đổi dòng này
-// thành kho của AgentCR7, cả menu Trợ giúp, Giấy phép và "Có gì mới" sẽ trỏ về đó.
-export const APP_REPOSITORY = "https://github.com/milind-soni/OpenMausBot";
+// AgentCR7: kho của Dũng đại ka (mã nguồn mở Apache-2.0, gốc OpenMausBot). Menu Trợ giúp, Giấy phép và "Có gì mới" trỏ về đây.
+export const APP_REPOSITORY = "https://github.com/Dzungdaika/AgentCR7";
 export const DOCS_URL = `${APP_REPOSITORY}/tree/main/docs`;
 export const HELP_CENTER_URL = DOCS_URL;
 export const APPROVAL_LEVELS_URL = `${APP_REPOSITORY}/blob/main/docs/approval-levels.md`;
