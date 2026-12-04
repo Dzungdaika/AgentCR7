@@ -22,7 +22,9 @@ Mỗi khi có bản mới trên trang phát hành, app tự tải về và cài 
 
 ## Kết nối ứng dụng (Google Drive, Gmail…)
 
-App dùng Composio để nối bot với các ứng dụng. Mỗi người tự tạo **khóa dự án Composio miễn phí** của riêng mình:
+App dùng Composio để nối bot với các ứng dụng. **Không cần tạo khóa gì cả**: cài xong là bật kết nối được ngay (app tự dùng máy trung gian miễn phí có sẵn).
+
+Không bắt buộc: ai muốn tự chủ hoàn toàn thì có thể dùng khóa Composio riêng (miễn phí):
 
 1. Đăng ký tại composio.dev, vào **Settings > API Keys**, tạo khóa bắt đầu bằng `ak_`.
 2. Trong app: **Cài đặt > Kho bí mật > Khóa AI và ứng dụng > Ứng dụng và công cụ**, dán vào ô "Khóa dự án Composio".
