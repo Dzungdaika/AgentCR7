@@ -3674,8 +3674,21 @@ button:disabled.bg-danger {
   --color-menu-active: #ffffff17;
   --color-scrollbar: #2c4258;
   --color-maus-line: #eaf4fb;
+  /* Nút "Ứng dụng" và các nút nổi trong thanh bên lấy nền từ --color-composer. Skin sáng để nó trắng
+     trong khi chữ ở đây là chữ sáng nên chìm; cho nền tối theo thanh bên, có viền sáng nhẹ. */
+  --color-composer: #1d3850;
+  --color-composer-ring: #ffffff2e;
   background: linear-gradient(180deg, #10233a 0%, #0b1622 100%);
   color: var(--color-ink);
+}
+/* Logo app trên nút "Ứng dụng": nền nút tối nên dùng cách pha của skin tối (đảo + screen) thay cho multiply
+   của skin sáng (multiply trên nền tối làm logo đen kịt), và rõ hơn khi chưa rê chuột. Trong layer base để hover thắng. */
+@layer base {
+  :root[data-skin="daylight"] [data-look="sidebar"] [data-app-faces] {
+    --tw-invert: invert(100%);
+    mix-blend-mode: screen;
+    opacity: 0.85;
+  }
 }
 :root[data-skin="daylight"] [data-look="sidebar-bot"][aria-current="page"] {
   box-shadow: inset 3px 0 0 #22c3e6;
