@@ -13,12 +13,23 @@ Mỗi bot trong thanh bên là một trợ lý AI thật (Claude, Codex, Antigra
 ## Cài đặt (Windows)
 
 1. Vào [trang phát hành](https://github.com/Dzungdaika/AgentCR7/releases/latest), tải tệp `AgentCR7-<phiên bản>-setup.exe`.
-2. Mở tệp vừa tải. Nếu Windows hiện "Windows protected your PC", bấm **More info** rồi bấm **Run anyway**. Cảnh báo này xuất hiện vì bộ cài chưa mua chữ ký số; app không có gì lạ.
+   Nếu trình duyệt chặn tệp (*"thường không được tải xuống"*, *"đã bị chặn"*): **Chrome** bấm **Giữ lại**; **Edge** bấm **…** cạnh tên tệp → **Giữ lại** → **Hiển thị thêm** → **Vẫn giữ lại**.
+2. Mở tệp vừa tải. Nếu Windows hiện "Windows protected your PC", bấm **More info** rồi bấm **Run anyway**. Các cảnh báo này xuất hiện vì bộ cài chưa mua chữ ký số; app không có gì lạ.
 3. App tự cài và tự mở. Không cần quyền quản trị.
 
-## Tự cập nhật
+Bản Windows tự cập nhật: mỗi khi có bản mới trên trang phát hành, app tự tải về và cài khi bạn không dùng tới (hoặc khi bạn bấm khởi động lại). Dữ liệu và bot của bạn giữ nguyên.
 
-Mỗi khi có bản mới trên trang phát hành, app tự tải về và cài khi bạn không dùng tới (hoặc khi bạn bấm khởi động lại). Dữ liệu và bot của bạn giữ nguyên.
+## Cài đặt (Mac)
+
+1. Xem loại chip: bấm biểu tượng quả táo → **Giới thiệu về máy Mac này**.
+   - Chip Apple (M1, M2, M3, M4…): tải `AgentCR7-<phiên bản>-arm64.dmg`
+   - Chip Intel: tải `AgentCR7-<phiên bản>-x64.dmg`
+2. Mở tệp `.dmg`, kéo **AgentCR7** vào **Applications**.
+3. Lần mở đầu, máy Mac sẽ chặn (app chưa có chữ ký Apple): bấm **Xong**, vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**, kéo xuống phần Bảo mật và bấm **Vẫn mở**. Chỉ phải làm một lần.
+   Nếu máy báo "AgentCR7 bị hỏng và không thể mở": mở Terminal, chạy `xattr -cr /Applications/AgentCR7.app` rồi mở lại app.
+4. Máy Mac để tiếng Anh thì app hiện tiếng Anh: vào **Settings → This app → Language** chọn **Tiếng Việt**.
+
+Bản Mac không tự cập nhật, nhưng app tự báo khi có bản mới (từ bản 1.1.3). Bấm **Tải về**, rồi: thoát app (Cmd + Q), mở tệp mới, kéo vào Applications và chọn **Thay thế**. Dữ liệu và bot của bạn giữ nguyên.
 
 ## Kết nối ứng dụng (Google Drive, Gmail…)
 
@@ -41,4 +52,4 @@ AgentCR7 không liên quan tới, và không được tài trợ hay xác nhận
 
 ---
 
-*English: AgentCR7 is a modified distribution of OpenMausBot (Apache-2.0). Download the Windows installer from the Releases page.*
+*English: AgentCR7 is a modified distribution of OpenMausBot (Apache-2.0). Download the Windows installer or the Mac disk image (arm64 for Apple silicon, x64 for Intel) from the Releases page.*
