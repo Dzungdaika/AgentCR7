@@ -3678,8 +3678,15 @@ button:disabled.bg-danger {
      trong khi chữ ở đây là chữ sáng nên chìm; cho nền tối theo thanh bên, có viền sáng nhẹ. */
   --color-composer: #1d3850;
   --color-composer-ring: #ffffff2e;
+  /* Menu bật ra trong thanh bên (nút dấu +, chuột phải vào bot...) lấy nền từ --color-menu. Skin sáng để nó trắng
+     trong khi chữ ở đây là chữ sáng nên mờ không đọc được; cho nền xanh đậm nổi hơn thanh bên một chút. */
+  --color-menu: #17324c;
   background: linear-gradient(180deg, #10233a 0%, #0b1622 100%);
   color: var(--color-ink);
+}
+/* Bóng đổ của menu trong thanh bên: bóng nhạt của skin sáng không thấy trên nền tối, dùng bóng đậm như skin tối. */
+:root[data-skin="daylight"] [data-look="sidebar"] .popover-surface {
+  box-shadow: 0 14px 32px -10px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
 }
 /* Logo app trên nút "Ứng dụng": nền nút tối nên dùng cách pha của skin tối (đảo + screen) thay cho multiply
    của skin sáng (multiply trên nền tối làm logo đen kịt), và rõ hơn khi chưa rê chuột. Trong layer base để hover thắng. */
