@@ -15,6 +15,8 @@ import { closeMessageDb,
   liveAppRows,
   latestMessageAts,
   latestPersonLineAts,
+  namedInMessages,
+  threadsReferencing,
   optionCardsForTools,
   logNotification,
   openRescueMessages,
@@ -447,6 +449,21 @@ describe("message-db", () => {
     expect(path.at(-1)?.id).toBe(fork.id);
     expect(path.at(-1)?.text).toBe("edited");
     expect(reloaded.messagesFor(bot.threadId).filter((m) => m.parentId === first.parentId)).toHaveLength(2);
+  });
+});
+
+describe("namedInMessages", () => {
+  it("says for every name what looking each one up says, one name inside another included", () => {
+    const store = new Store(() => ({ instanceId: "claude", model: "claude-sonnet-5" }));
+    const bot = store.createBot({ name: "Scout" });
+    const say = (text: string) => store.appendMessage(bot.threadId, { role: "user", kind: "text", text });
+    say("nothing here");
+    say("![image](/api/attachments/1a.png)");
+    say("the file b+c.png and d.pdf, no folder");
+    const names = ["a.png", "1a.png", "b+c.png", "d.pdf", "dxpdf", "gone.png"];
+    expect([...namedInMessages(new Set(names))].sort()).toEqual(names.filter((name) => threadsReferencing(name).length).sort());
+    expect(namedInMessages(new Set(names))).toEqual(new Set(["a.png", "1a.png", "b+c.png", "d.pdf"]));
+    expect(namedInMessages(new Set())).toEqual(new Set());
   });
 });
 

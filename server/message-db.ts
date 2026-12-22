@@ -687,6 +687,22 @@ export function threadsReferencing(fragment: string): string[] {
   return rows.map((row) => row.thread_id);
 }
 
+/** Which of `names` any message still names, in one pass over the messages. A screen frame holds a picture's bytes and no
+ *  name, so frames, most of a large database, are not read. */
+export function namedInMessages(names: ReadonlySet<string>): Set<string> {
+  const found = new Set<string>(), left = new Set([...names].filter(Boolean));
+  const anyLeft = () => new RegExp([...left].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"));
+  if (!left.size) return found;
+  let wanted = anyLeft();
+  for (const { json } of db().prepare("SELECT json FROM messages WHERE kind <> 'screen'").iterate() as Iterable<{ json: string }>) {
+    if (!wanted.test(json)) continue;
+    for (const name of left) if (json.includes(name)) { found.add(name); left.delete(name); }
+    if (!left.size) break;
+    wanted = anyLeft();
+  }
+  return found;
+}
+
 export function searchMessages(query: string, limit = 40, threadId?: string): SearchHit[] {
   return searchMessagesInDatabase(db(), query, limit, threadId);
 }

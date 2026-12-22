@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, useStore, type ConfigStatus } from "@/state/store";
 import { t } from "@/lib/i18n";
 import { SETTINGS_INLINE_INPUT, SettingRow, SettingsGroup, SettingsRows, Switch } from "./SettingsPrimitives";
+import { RoutineRunCleanupRow } from "./RoutineRunCleanupRow";
 import { cn } from "@/lib/cn";
 
 /** Server bounds from server/config.ts, mirrored to reject out-of-range input before the round trip. */
@@ -187,6 +188,7 @@ export function ThreadCleanupSettings() {
           <Switch id="thread-log-cap-enabled" checked={confirmedCapBytes !== null} disabled={pending !== null}
             aria-label={t("settings.threadCleanup.cap.title")} onClick={() => toggleCap(confirmedCapBytes === null)} />
         </SettingRow>
+        <RoutineRunCleanupRow />
       </SettingsRows>
     </SettingsGroup>
   );

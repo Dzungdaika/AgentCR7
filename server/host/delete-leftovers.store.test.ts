@@ -27,7 +27,7 @@ function fixture(over: Partial<DeleteLeftoversDeps> = {}) {
   const leftovers = createDeleteLeftovers({
     dataDir: DATA_DIR,
     store,
-    threadsReferencing: mdb.threadsReferencing,
+    namedInMessages: mdb.namedInMessages,
     keptAttachments: () => new Set(),
     deleteAttachment: (name) => rmSync(join(DATA_DIR, "attachments", name)),
     engineFolders: () => engineSessionFolders(DATA_DIR, [{ HOME }]),

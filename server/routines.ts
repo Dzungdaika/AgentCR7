@@ -536,6 +536,18 @@ export class RoutineManager {
     );
   }
 
+  /** Conversations of runs not yet over, and the last one each routine worked in, which its next run may go on with. */
+  threadsInUse(): ReadonlySet<string> | null {
+    if (this.unreadable) return null;
+    const last = new Map<string, string>(), inUse = new Set<string>();
+    for (const run of this.runs) {
+      if (!run.threadId) continue;
+      last.set(run.routineId, run.threadId);
+      if (["queued", "running", "waiting"].includes(run.status)) inUse.add(run.threadId);
+    }
+    return new Set([...inUse, ...last.values()]);
+  }
+
   runForThread(threadId: string): RoutineRun | null {
     const run = this.runs.findLast((candidate) => candidate.threadId === threadId && ["running", "waiting"].includes(candidate.status)) ??
       this.runs.findLast((candidate) => candidate.threadId === threadId);

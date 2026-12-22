@@ -42,7 +42,7 @@ function fixture(over: Partial<DeleteLeftoversDeps> = {}) {
   const leftovers = createDeleteLeftovers({
     dataDir,
     store,
-    threadsReferencing: (fragment) => [...messages].filter(([, list]) => JSON.stringify(list).includes(fragment)).map(([threadId]) => threadId),
+    namedInMessages: (names) => new Set([...names].filter((name) => [...messages.values()].some((list) => JSON.stringify(list).includes(name)))),
     keptAttachments: () => kept,
     deleteAttachment: (name) => rmSync(join(dataDir, "attachments", name)),
     engineFolders: () => engineSessionFolders(dataDir, [{ HOME: home }]),

@@ -1985,6 +1985,21 @@ describe("RoutineManager", () => {
     expect(h.taskTitles).toHaveLength(1);
   });
 
+  it("names the conversations of unfinished runs and each routine's last one", async () => {
+    const h = harness();
+    const anchorAt = new Date(2026, 7, 17, 8, 5).getTime();
+    const routine = h.manager.create({ name: "Check inbox", prompt: "Check the inbox", botId: "maus-2", schedule: { type: "interval", everyMinutes: 5, anchorAt }, durationMinutes: 5 });
+    for (const [at, thread] of [[anchorAt, "thread-1"], [anchorAt + 5 * 60_000, "thread-2"]] as const) {
+      h.setNow(at);
+      await h.manager.tick();
+      expect(h.manager.threadsInUse()).toEqual(new Set([thread]));
+      h.manager.handleRuntimeEvent({ eventId: "done", provider: "fake", threadId: thread, createdAt: new Date(at).toISOString(), type: "turn.completed", ok: true });
+      expect(h.manager.isActiveThread(thread)).toBe(false);
+      expect(h.manager.threadsInUse()).toEqual(new Set([thread]));
+    }
+    expect(routine.id).toBeTruthy();
+  });
+
   it("skips interval ticks while the previous run is still active", async () => {
     const h = harness();
     const anchorAt = new Date(2026, 7, 17, 8, 5).getTime();

@@ -46,8 +46,8 @@ export interface DeleteLeftoversDeps {
     /** Set here: the store calls it before it tries to delete these conversations. */
     threadsGoing: (threadIds: readonly string[]) => void;
   };
-  /** Conversations whose messages still name this text (message-db.ts threadsReferencing). */
-  threadsReferencing(fragment: string): readonly string[];
+  /** Which of these stored names a message still names. */
+  namedInMessages(names: ReadonlySet<string>): ReadonlySet<string>;
   /** Stored names something other than a transcript uses (pictures, routines' files, files on their way into a turn);
    * null while that cannot be read, and then no upload is removed. */
   keptAttachments(): ReadonlySet<string> | null;
@@ -248,14 +248,14 @@ export function createDeleteLeftovers(deps: DeleteLeftoversDeps) {
     const kept = deps.keptAttachments();
     if (!kept) return warn("delete leftovers: uploads stayed behind: what still uses them cannot be read right now");
     const pictures = memberPictures();
-    for (const name of names) {
+    const removable = new Set([...names].filter((name) => {
       const path = join(attachments, name);
-      if (name.includes("..") || basename(name) !== name || kept.has(name) || pictures.includes(name) || !plainlyUnder(dataDir, path)) continue;
-      attempt(`the upload ${name}`, () => {
-        if (!lstatSync(path, { throwIfNoEntry: false })?.isFile() || deps.threadsReferencing(name).length) return;
-        deps.deleteAttachment(name);
-      });
-    }
+      return !name.includes("..") && basename(name) === name && !kept.has(name) && !pictures.includes(name) && plainlyUnder(dataDir, path)
+        && lstatSync(path, { throwIfNoEntry: false })?.isFile();
+    }));
+    if (!removable.size) return;
+    const named = deps.namedInMessages(removable);
+    for (const name of removable) if (!named.has(name)) attempt(`the upload ${name}`, () => deps.deleteAttachment(name));
   }
 
   function removeSessions(sessions: ReadonlySet<string>): void {

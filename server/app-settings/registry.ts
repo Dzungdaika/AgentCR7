@@ -217,6 +217,12 @@ export function createSettingsRegistry(deps: RegistryDeps): SettingEntry[] {
       write: config((eventLogRetentionDays: number | null) => ({ threads: { eventLogRetentionDays } })),
     }),
     writable({
+      id: "threads.routineRunRetentionDays", label: "Routine conversation cleanup", help: "Days the conversation of a finished routine run is kept before it is deleted for good; null keeps them forever. Conversations a person wrote in stay.", where: "storage",
+      synonyms: ["routine cleanup", "delete routine threads", "old runs", "storage"], value: z.number().int().min(1).max(3650).nullable(), allowed: "1 to 3650 days, or null to keep forever",
+      current: () => cfg().threads?.routineRunRetentionDays ?? null, read: () => display(cfg().threads?.routineRunRetentionDays ?? "forever"),
+      write: config((routineRunRetentionDays: number | null) => ({ threads: { routineRunRetentionDays } })),
+    }),
+    writable({
       id: "rooms.turnTimeoutMinutes", label: "Room turn timeout", help: "Minutes a bot's turn in a room may run before it is stopped.", where: "group-turns",
       synonyms: ["room", "channel", "timeout", "turn limit"], value: z.number().int().min(MIN_ROOM_TURN_TIMEOUT_MINUTES).max(MAX_ROOM_TURN_TIMEOUT_MINUTES), allowed: `${MIN_ROOM_TURN_TIMEOUT_MINUTES} to ${MAX_ROOM_TURN_TIMEOUT_MINUTES} minutes`,
       current: () => roomTurnTimeoutMinutes(cfg()), write: config((turnTimeoutMinutes: number) => ({ rooms: { turnTimeoutMinutes } })),
